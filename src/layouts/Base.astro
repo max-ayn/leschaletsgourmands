@@ -1,23 +1,21 @@
 ---
 import { getImage } from 'astro:assets';
-import '@fontsource-variable/oswald';
+import '@fontsource-variable/jost';
 import '@fontsource-variable/source-sans-3';
 import '../styles/global.css';
 import business from '../data/business.json';
 import { openingHoursSpecification } from '../lib/hours.js';
 import photo from '../assets/photos/pizza-signature.jpg';
-import logo from '../assets/logo/les-chalets-gourmands-logo-blanc.svg';
-import oswaldLatin from '@fontsource-variable/oswald/files/oswald-latin-wght-normal.woff2?url';
+import jostLatin from '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url';
 import sourceSansLatin from '@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url';
 
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
+interface Props { title: string; description: string; bare?: boolean } // bare : page sans pied de page
+const { title, description, bare = false } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const home = new URL('/', Astro.site).href;
 const og = await getImage({ src: photo, width: 720, height: 378, fit: 'cover', format: 'jpeg' });
 const ogUrl = new URL(og.src, Astro.site).href;
-const tel = `tel:${business.phone.international.replaceAll(' ', '')}`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -52,8 +50,9 @@ const jsonLd = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#1f1915" />
-    <link rel="preload" href={oswaldLatin} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#c92c1a" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#c92c1a" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href={jostLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={sourceSansLatin} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
@@ -72,20 +71,15 @@ const jsonLd = {
   <body>
     <a class="skip" href="#contenu">Aller au contenu</a>
     <slot />
-    <footer class="footer on-deep">
+    {!bare && <footer class="footer on-deep">
       <div class="wrap">
-        <img class="footer-logo" src={logo.src} width={logo.width} height={logo.height} alt={business.name} loading="lazy" />
-        <a class="footer-phone" href={tel}>{business.phone.display}</a>
-        <address>
-          {business.address.street}, {business.address.postalCode} {business.address.city}
-        </address>
         <ul class="footer-links">
-          <li><a href={business.links.facebook} rel="noopener">Facebook</a></li>
-          <li><a href={business.links.instagram} rel="noopener">Instagram</a></li>
+          {business.links.facebook && <li><a href={business.links.facebook} rel="noopener">Facebook</a></li>}
+          {business.links.instagram && <li><a href={business.links.instagram} rel="noopener">Instagram</a></li>}
           <li><a href="/mentions-legales/">Mentions légales</a></li>
         </ul>
         <p class="small">© {new Date().getFullYear()} {business.name}</p>
       </div>
-    </footer>
+    </footer>}
   </body>
 </html>

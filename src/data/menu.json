@@ -1,44 +1,75 @@
 {
   "devise": "EUR",
-  "slogan": "Toutes nos pizzas sont élaborées à partir de produits de grande qualité",
   "pizzas": [
-    { "nom": "Aoste", "prix": 15.00, "base": "tomate", "ingredients": ["tomate", "mozzarella", "roquette", "tomate cerise", "jambon cru", "grana padano"] },
-    { "nom": "Andalouse", "prix": 14.50, "base": "tomate", "ingredients": ["tomate", "mozzarella", "poivrons", "oignons", "saucisse piquante", "olives", "origan"] },
-    { "nom": "Bressane", "prix": 14.50, "base": "crème fraîche", "ingredients": ["crème fraîche", "mozzarella", "champignons", "poulet"] },
-    { "nom": "Bufala", "prix": 14.50, "base": "tomate", "ingredients": ["tomate", "mozzarella", "mozzarella di bufala", "basilic"] },
-    { "nom": "Bolognaise", "prix": 14.50, "base": "tomate", "ingredients": ["tomate", "mozzarella", "bœuf haché", "persillade", "olives"] },
-    { "nom": "Chèvre", "prix": 14.00, "base": "tomate", "ingredients": ["tomate", "mozzarella", "champignons", "chèvre", "olives"] },
-    { "nom": "Chèvre Miel", "prix": 14.50, "base": "tomate", "ingredients": ["tomate", "mozzarella", "champignons", "chèvre", "olives", "miel"] },
-    { "nom": "Carbonara", "prix": 13.50, "base": "crème fraîche", "ingredients": ["crème fraîche", "mozzarella", "lardons", "oignons", "œuf", "olives"] },
-    { "nom": "Calzone", "prix": 14.50, "base": "tomate", "en_chausson": true, "ingredients": ["tomate", "mozzarella", "champignons", "jambon", "œuf", "origan"] },
-    { "nom": "Créole", "prix": 15.00, "base": "tomate", "ingredients": ["tomate", "mozzarella", "rougail saucisse", "piment"] },
-    { "nom": "Exotique", "prix": 15.00, "base": "tomate", "ingredients": ["tomate", "mozzarella", "crème coco", "poulet", "curry", "oignons", "poivrons", "combava"] },
-    { "nom": "4 Fromages", "prix": 15.50, "base": "tomate", "ingredients": ["tomate", "mozzarella", "chèvre", "gorgonzola", "raclette", "olives"] },
-    { "nom": "Fermière", "prix": 15.00, "base": "crème fraîche", "ingredients": ["crème fraîche", "mozzarella", "champignons", "lardons", "jambon", "olives"] },
-    { "nom": "Helvétique", "prix": 18.50, "base": "tomate", "ingredients": ["tomate", "mozzarella", "fromage fondu", "ail", "vin blanc", "viande séchée", "poivre"] },
-    { "nom": "La Chalet Gourmande", "prix": 17.50, "base": "tomate", "ingredients": ["tomate", "mozzarella", "roquette", "jambon cru", "tomate cerise", "grana padano", "mozzarella di bufala", "huile de truffe"] },
-    { "nom": "Marguerite", "prix": 12.00, "base": "tomate", "ingredients": ["tomate", "mozzarella", "olives", "origan"] },
-    { "nom": "Mexicaine", "prix": 15.00, "base": "tomate", "ingredients": ["tomate", "mozzarella", "bœuf haché", "persillade", "poivrons", "maïs"] },
-    { "nom": "Napolitaine", "prix": 14.00, "base": "tomate", "ingredients": ["tomate", "mozzarella", "anchois", "câpres", "olives", "origan"] },
-    { "nom": "Nordique", "prix": 15.50, "base": "crème fraîche", "ingredients": ["crème fraîche", "mozzarella", "pommes de terre", "oignons", "saumon", "persillade"] },
-    { "nom": "Océane", "prix": 15.50, "base": "tomate", "ingredients": ["tomate", "mozzarella", "crevettes", "saumon", "oignons", "crème coco", "combava"] },
-    { "nom": "Orientale", "prix": 14.50, "base": "tomate", "ingredients": ["tomate", "mozzarella", "merguez", "oignons", "poivrons", "olives", "origan"] },
-    { "nom": "Parmigiana", "prix": 15.50, "base": "tomate", "ingredients": ["tomate", "mozzarella", "aubergine", "bœuf haché", "grana padano", "oignons", "olives"] },
-    { "nom": "Raclette", "prix": 15.00, "base": "crème fraîche", "ingredients": ["crème fraîche", "mozzarella", "pommes de terre", "oignons", "raclette", "jambon cru"] },
-    { "nom": "Reine", "prix": 14.50, "base": "tomate", "ingredients": ["tomate", "mozzarella", "champignons", "jambon cuit", "olives"] },
-    { "nom": "Savoyarde", "prix": 15.00, "base": "tomate", "ingredients": ["tomate", "mozzarella", "pommes de terre", "reblochon", "lardons", "oignons"] },
-    { "nom": "Sicilienne", "prix": 15.00, "base": "tomate", "ingredients": ["tomate", "mozzarella", "thon", "câpres", "olives", "origan"] },
-    { "nom": "4 Saisons", "prix": 15.50, "base": "tomate", "ingredients": ["tomate", "mozzarella", "champignons", "poivron", "aubergine", "jambon", "olives"] },
-    { "nom": "Thon", "prix": 15.00, "base": "tomate", "ingredients": ["tomate", "mozzarella", "thon", "persillade", "olives"] },
-    { "nom": "Végétarienne", "prix": 14.50, "base": "tomate", "ingredients": ["tomate", "mozzarella", "champignons", "olives", "aubergines", "poivrons", "oignons", "persillade"] }
+    {"nom": "Aoste", "prix": 15.5, "base": "tomate", "ingredients": ["tomate", "mozzarella fiordilatte", "roquette", "tomates cerises", "jambon de Parme", "grana padano"]},
+    {"nom": "Alpine", "prix": 18.5, "base": "crème fraîche", "ingredients": ["crème", "mozzarella fiordilatte", "raclette", "pesto", "jambon blanc", "burrata", "roquette", "crème balsamique"]},
+    {"nom": "Andalouse", "prix": 15, "base": "tomate", "ingredients": ["tomate", "mozzarella fiordilatte", "poivrons", "oignons", "pepperoni", "olives", "origan"]},
+    {"nom": "Américaine", "prix": 16.5, "base": "tomate", "ingredients": ["tomate", "mozzarella", "lardons", "bœuf haché", "oignons", "fromage à fondue", "persillade", "sauce barbecue"]},
+    {"nom": "Bressane", "prix": 15, "base": "crème fraîche", "ingredients": ["crème fraîche", "mozzarella fiordilatte", "poulet", "champignons"]},
+    {"nom": "Bufala", "prix": 14.8, "base": "tomate", "ingredients": ["tomate", "mozzarella fiordilatte", "mozzarella di bufala", "basilic"]},
+    {"nom": "Bolognaise", "prix": 15, "base": "tomate", "ingredients": ["tomate", "mozzarella fiordilatte", "bœuf haché", "persillade", "olives"]},
+    {"nom": "Burrata", "prix": 16, "base": "tomate", "ingredients": ["tomate", "mozzarella fiordilatte", "burrata", "pesto", "crème balsamique"]},
+    {"nom": "Chèvre", "prix": 14.5, "base": "tomate", "ingredients": ["tomate", "mozzarella", "champignons", "chèvre", "olives"]},
+    {"nom": "Chèvre Miel", "prix": 14.8, "base": "tomate", "ingredients": ["tomate", "mozzarella fiordilatte", "champignons", "chèvre", "olives", "miel"]},
+    {"nom": "Carbonara", "prix": 15, "base": "crème fraîche", "ingredients": ["crème fraîche", "mozzarella fiordilatte", "lardons", "oignons", "œuf", "olives"]},
+    {"nom": "Créole", "prix": 15.5, "base": "tomate", "ingredients": ["tomate", "mozzarella fiordilatte", "lardons", "saucisses", "oignons", "piments"]},
+    {"nom": "Carnivore", "prix": 17.5, "base": "tomate", "ingredients": ["tomate", "mozzarella", "bœuf haché", "cheddar", "oignons", "lard", "œuf", "cornichons", "sauce burger", "roquette"]},
+    {"nom": "Calzone", "prix": 14.5, "base": "tomate", "en_chausson": true, "ingredients": ["tomate", "mozzarella fiordilatte", "champignons", "jambon", "œuf", "origan"]},
+    {"nom": "4 Fromages", "prix": 15.5, "base": "tomate", "ingredients": ["tomate", "mozzarella fiordilatte", "chèvre", "raclette", "gorgonzola", "olives"]},
+    {"nom": "Fermière", "prix": 15.8, "base": "crème fraîche", "ingredients": ["crème fraîche", "mozzarella fiordilatte", "lardons", "jambon", "champignons", "olives"]},
+    {"nom": "Helvétique", "prix": 18.5, "base": "tomate", "ingredients": ["tomate", "mozzarella fiordilatte", "fromage à fondue", "ail", "vin blanc", "viande séchée", "poivre"]},
+    {"nom": "La Chalet Gourmande", "prix": 17.5, "base": "tomate", "ingredients": ["tomate", "mozzarella fiordilatte", "roquette", "jambon de Parme", "tomates cerises", "grana padano", "billes de mozzarella", "huile de truffe"]},
+    {"nom": "Marguerite", "prix": 12, "base": "tomate", "ingredients": ["tomate", "mozzarella fiordilatte", "olives", "origan"]},
+    {"nom": "Mexicaine", "prix": 15.5, "base": "tomate", "ingredients": ["tomate", "mozzarella fiordilatte", "bœuf haché", "oignons", "poivrons", "aubergines", "persillade"]},
+    {"nom": "Napolitaine", "prix": 14.5, "base": "tomate", "ingredients": ["tomate", "mozzarella fiordilatte", "anchois", "câpres", "olives", "origan"]},
+    {"nom": "Nordique", "prix": 16, "base": "crème fraîche", "ingredients": ["crème fraîche", "mozzarella fiordilatte", "oignons", "pommes de terre", "saumon", "persillade"]},
+    {"nom": "Poulet Curry", "prix": 15.3, "base": "tomate", "ingredients": ["tomate", "mozzarella fiordilatte", "poulet curry", "oignons", "poivrons", "ananas"]},
+    {"nom": "Océane", "prix": 16.5, "base": "tomate", "ingredients": ["tomate", "crème", "mozzarella fiordilatte", "fruits de mer", "champignons", "oignons", "persillade"]},
+    {"nom": "Orientale", "prix": 15, "base": "tomate", "ingredients": ["tomate", "mozzarella fiordilatte", "merguez", "oignons", "poivrons", "olives", "origan"]},
+    {"nom": "Parmigiana", "prix": 16, "base": "tomate", "ingredients": ["tomate", "mozzarella fiordilatte", "aubergines", "bœuf haché", "grana padano", "oignons", "olives"]},
+    {"nom": "Raclette", "prix": 15.5, "base": "crème fraîche", "ingredients": ["crème fraîche", "mozzarella fiordilatte", "oignons", "pommes de terre", "raclette", "jambon de Parme"]},
+    {"nom": "Reine", "prix": 14.5, "base": "tomate", "ingredients": ["tomate", "mozzarella fiordilatte", "champignons", "jambon cuit", "olives"]},
+    {"nom": "Savoyarde", "prix": 15.8, "base": "tomate", "ingredients": ["tomate", "mozzarella fiordilatte", "lardons", "pommes de terre", "reblochon", "oignons"]},
+    {"nom": "Sicilienne", "prix": 15, "base": "tomate", "ingredients": ["tomate", "mozzarella fiordilatte", "thon", "câpres", "origan", "olives"]},
+    {"nom": "4 Saisons", "prix": 15.8, "base": "tomate", "ingredients": ["tomate", "mozzarella fiordilatte", "champignons", "poivrons", "artichauts", "jambon", "olives"]},
+    {"nom": "Thon", "prix": 15, "base": "tomate", "ingredients": ["tomate", "mozzarella", "thon", "persillade", "olives"]},
+    {"nom": "Végétarienne", "prix": 14.8, "base": "tomate", "ingredients": ["tomate", "mozzarella", "champignons", "olives", "artichauts", "poivrons", "oignons", "persillade"]}
   ],
   "desserts": [
-    { "nom": "Tiramisu au café", "prix": 4.00 },
-    { "nom": "Pizza Chocolat", "prix": 10.00, "en_chausson": true, "ingredients": ["Snickers", "crème fraîche", "coulis caramel", "chocolat"] },
-    { "nom": "Pizza au Nutella", "prix": 10.00, "en_chausson": true, "ingredients": ["Nutella", "crème fraîche", "noisettes grillées", "coulis caramel", "chocolat"] }
+    {"nom": "Tiramisu au café", "prix": 4.0},
+    {"nom": "Pizza au Nutella", "prix": 10.0, "en_chausson": true, "ingredients": ["Nutella", "crème fraîche", "noisettes grillées", "coulis caramel", "chocolat"]}
   ],
   "supplements": [
-    { "type": "viande, saumon, thon, produit laitier", "prix": 3.50 },
-    { "type": "autre supplément", "prix": 2.00 }
-  ]
+    {"type": "viande, saumon, thon, produit laitier", "prix": 3.5},
+    {"type": "autre supplément", "prix": 2.0}
+  ],
+  "autres": [
+    {
+      "titre": "Planche",
+      "items": [
+        {"nom": "Planche de charcuterie", "prix": 15, "detail": "Jambon de Parme, jambon blanc, chorizo, salami et sa garniture"}
+      ]
+    },
+    {
+      "titre": "Entrées créoles",
+      "note": "Sur commande, 24 h à l’avance.",
+      "items": [
+        {"nom": "Accras de morue, nems ou samoussas", "prix": 2, "detail": "Prix à la pièce"},
+        {"nom": "Box mixte", "prix": 18, "detail": "10 pièces"}
+      ]
+    },
+    {
+      "titre": "Plats créoles",
+      "note": "Sur commande, 24 h à l’avance. Servis avec du riz blanc.",
+      "items": [
+        {"nom": "Poulet coco", "prix": 15},
+        {"nom": "Poulet basilic", "prix": 15},
+        {"nom": "Carry poulet", "prix": 15},
+        {"nom": "Rougail saucisses", "prix": 15},
+        {"nom": "Cabri massalé", "prix": 17},
+        {"nom": "Supplément riz", "prix": 3}
+      ]
+    }
+  ],
+  "mentions": "Pizzas fabriquées à base de farine de blé contenant du gluten. Toutes nos viandes : origine française ou UE. Liste des allergènes à consulter sur place ou sur nos pages Facebook et Instagram."
 }

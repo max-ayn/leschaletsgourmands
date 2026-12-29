@@ -1,4 +1,4 @@
-# Les Chalets Gourmands — site vitrine
+# Les Chalets Gourmands : site vitrine
 
 Site statique d'une page (Astro) pour la pizzeria au feu de bois de Loisin (74).
 
@@ -15,17 +15,12 @@ Site statique d'une page (Astro) pour la pizzeria au feu de bois de Loisin (74).
 | `npm run build`   | Génère le site final dans `dist/`                    |
 | `npm run preview` | Sert le contenu de `dist/` pour vérifier le build    |
 
-## Avant la mise en ligne : valeurs à remplacer
+## Informations du commerce et photos
 
-Toutes les valeurs provisoires contiennent `A-REMPLACER` :
-
-```sh
-grep -rn "A-REMPLACER" src/
-```
-
-- `src/data/business.json` → `url` (domaine définitif, utilisé pour la balise canonique, le sitemap, Open Graph et le JSON-LD), `links.facebook`, `links.instagram`, `links.googleMaps` (lien de la fiche), `links.googleReview` (lien « Laisser un avis »), `links.delivery` (lien de livraison).
-- `src/pages/mentions-legales.astro` → raison sociale, SIRET, TVA, directeur de publication, hébergeur.
-- Photos : `src/assets/photos/pizza-signature.jpg` (fond du haut de page, image de partage) et `chalet-pizza.jpg` (section « Nos chalets »). Pour en changer, remplacez le fichier en gardant le nom, puis adaptez le texte `alt` dans `src/pages/index.astro`. Elles sont converties automatiquement en AVIF/WebP au build.
+- `src/data/business.json` : nom, URL du site, téléphone, adresse, GPS, prix, communes et liens externes. Un lien laissé vide (`""`) n'est pas affiché.
+- Liens Google à renseigner : `links.googleMaps` (fiche) et `links.googleReview` (« Laisser un avis »). La section avis reste masquée tant que `googleReview` est vide.
+- `src/pages/mentions-legales.astro` : informations légales de l'éditeur et de l'hébergeur.
+- Photos : `src/assets/photos/pizza-signature.jpg` (haut de page et image de partage) et `chalet-pizza.jpg` (section « Nous trouver à Loisin »). Pour en changer, remplacez le fichier en gardant son nom, puis adaptez le texte `alt` dans `src/pages/index.astro`. Le build les convertit en AVIF et WebP.
 
 > Le nom, l'adresse, le téléphone et les horaires doivent rester **identiques au caractère près** à la fiche Google Business.
 
@@ -40,6 +35,8 @@ grep -rn "A-REMPLACER" src/
   - `"en_chausson": true` (facultatif) ajoute l'étiquette « en chausson ».
 - **Retirer une pizza** : supprimer son objet. Attention à la virgule entre deux objets : il en faut une entre chaque objet, mais pas après le dernier.
 - **Desserts, suppléments** : même principe, dans `desserts` et `supplements`.
+- **Planche, cuisine créole** : dans `autres` (un bloc par rubrique ; `detail` et `note` sont facultatifs).
+- **Gluten, origine des viandes, allergènes** : texte `mentions`.
 - Les pizzas s'affichent dans l'ordre du fichier.
 
 ## Modifier les horaires : `src/data/hours.json`
@@ -99,8 +96,8 @@ Le site est 100 % statique : il suffit de publier le **contenu** du dossier `dis
 ## Choix techniques
 
 - **Aucun cookie** : pas de carte Google intégrée (un simple lien « Itinéraire ») et aucun outil de statistiques, donc aucun bandeau cookies n'est nécessaire.
-- **Un seul petit script inline**, en bas de `index.astro` : mise en avant du jour courant dans les horaires.
-- **Design system** : https://claude.ai/artifact/Sx5b3mk4w61Pi9c6gQ7nwo. Ses tokens sont repris dans `src/styles/global.css`, avec un thème sombre automatique.
-- **Polices auto-hébergées** (`@fontsource-variable`) : Oswald pour les titres, Source Sans 3 pour le texte.
+- **Deux petits scripts inline** : `index.astro` met en avant le jour courant dans les horaires ; `roulette.astro` (page `/roulette/`, sans pied de page, avec une vraie roue) tire une pizza au hasard parmi celles de `menu.json`, sans donnée à maintenir en plus. Sans JavaScript, la page de la roulette renvoie vers la carte.
+- **Style** : « affiche » (aplat rouge), tokens dans `src/styles/global.css`, avec un thème sombre automatique.
+- **Polices auto-hébergées** (`@fontsource-variable`) : Jost pour les titres, Source Sans 3 pour le texte.
 - `sitemap.xml` et `robots.txt` sont générés par `src/pages/sitemap.xml.ts` et `src/pages/robots.txt.ts`. Toute nouvelle page `.astro` est ajoutée automatiquement au sitemap.
 - Lighthouse mobile, mesuré en local : 99 en Performance, 100 en Accessibilité, Bonnes pratiques et SEO.

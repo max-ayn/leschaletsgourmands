@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PhoneIcon from '../components/PhoneIcon.astro';
+import Wheel from '../components/Wheel.astro';
 import business from '../data/business.json';
 import menu from '../data/menu.json';
 import { openEveryDay, groupedDays } from '../lib/hours.js';
@@ -21,57 +22,62 @@ const sections = [
   { title: 'Pizzas base tomate', items: menu.pizzas.filter((p) => p.base === 'tomate') },
   { title: 'Pizzas base crème fraîche', items: menu.pizzas.filter((p) => p.base === 'crème fraîche') },
   { title: 'Desserts', items: menu.desserts },
+  ...menu.autres.map((g) => ({ title: g.titre, note: g.note, items: g.items })),
 ];
 const towns = business.nearbyTowns;
 ---
 <Base title={title} description={business.description}>
-  <header class="hero on-deep">
+  <header class="hero">
+    <div class="hero-content">
+      <h1>
+        <img class="hero-logo" src={logo.src} width={logo.width} height={logo.height} alt={business.name} />
+        <span class="display">{business.tagline}</span>
+      </h1>
+      <div class="hero-call">
+      {openEveryDay && <p class="hero-open label">Ouvert 7 jours sur 7</p>}
+      <div class="actions">
+        <a class="cg-btn cg-btn--call" href={tel}><PhoneIcon />{business.phone.display}</a>
+        <a class="cg-btn cg-btn--secondary" href={directions} rel="noopener">Itinéraire</a>
+        {business.links.delivery && <a class="cg-btn cg-btn--secondary" href={business.links.delivery} rel="noopener">Livraison</a>}
+      </div>
+    <nav class="nav label" aria-label="Sections">
+      <a href="#carte">La carte</a>
+      <a href="/roulette/">Roulette</a>
+      <a href="#horaires">Horaires</a>
+      <a href="#infos">Nous trouver</a>
+      {business.links.googleReview && <a href="#avis">Avis</a>}
+    </nav>
+      </div>
+    </div>
     <Picture
       src={pizzaPhoto}
       formats={['avif', 'webp']}
-      widths={[480, 720]}
-      sizes="100vw"
+      widths={[480, 720, 1080]}
+      sizes="(min-width: 48rem) 50vw, 100vw"
       alt="Pizza au feu de bois garnie de chorizo, jambon cru, roquette et tomates cerises, sur une planche en bois"
       class="hero-img"
       loading="eager"
       fetchpriority="high"
     />
-    <div class="wrap hero-content">
-      {openEveryDay && <p class="hero-open label">Ouvert 7 jours sur 7</p>}
-      <h1>
-        <img class="hero-logo" src={logo.src} width={logo.width} height={logo.height} alt={business.name} />
-        <span class="display">{business.tagline}</span>
-      </h1>
-      <div class="actions">
-        <a class="cg-btn cg-btn--call" href={tel}><PhoneIcon />{business.phone.display}</a>
-        <a class="cg-btn cg-btn--secondary" href={directions} rel="noopener">Itinéraire</a>
-        <a class="cg-btn cg-btn--secondary" href={business.links.delivery} rel="noopener">Livraison</a>
-      </div>
-    </div>
-    <nav class="wrap nav label" aria-label="Sections">
-      <a href="#carte">La carte</a>
-      <a href="#horaires">Horaires</a>
-      <a href="#infos">Nous trouver</a>
-      {business.links.googleReview && <a href="#avis">Avis</a>}
-    </nav>
   </header>
 
   <main id="contenu">
     <section id="carte" class="section" aria-labelledby="carte-titre">
       <div class="wrap">
-        <h2 id="carte-titre">Notre carte</h2>
-        <p class="lead">{menu.slogan}, puis cuites au feu de bois, à emporter (commande par téléphone) ou en livraison.</p>
+        <h2 id="carte-titre">La carte.</h2>
 
-        <div class="menu-cols">
+        <div>
           {sections.map((s) => (
-            <div>
+            <div class="menu-section">
               <h3 class="menu-cat">{s.title}</h3>
+              {s.note && <p>{s.note}</p>}
               <ul class="cg-carte">
                 {s.items.map((p) => (
                   <li class="cg-item">
                     <p class="cg-item__name">{p.nom}</p>
                     <span class="cg-item__price">{price(p.prix)}</span>
                     {p.ingredients && <p class="cg-item__desc">{list(p.ingredients)}</p>}
+                    {p.detail && <p class="cg-item__desc">{p.detail}</p>}
                     {p.en_chausson && <div class="cg-item__badges"><span class="cg-badge cg-badge--bois">En chausson</span></div>}
                   </li>
                 ))}
@@ -79,7 +85,7 @@ const towns = business.nearbyTowns;
             </div>
           ))}
 
-          <div>
+          <div class="menu-section">
             <h3 class="menu-cat">Suppléments</h3>
             <ul class="cg-carte">
               {menu.supplements.map((s) => (
@@ -91,10 +97,22 @@ const towns = business.nearbyTowns;
             </ul>
           </div>
         </div>
+        <p>{menu.mentions}</p>
       </div>
     </section>
 
-    <section id="infos" class="section section-raised" aria-labelledby="infos-titre">
+    <section class="roulette-teaser casino" aria-labelledby="roulette-titre">
+      <div class="wrap roulette-teaser-grid">
+        <div class="roulette-teaser-txt">
+          <h2 id="roulette-titre">La roulette à pizza</h2>
+          <p>Vous n’arrivez pas à choisir : un tour de roue, et la roulette vous tire une pizza au hasard parmi les {menu.pizzas.length} de la carte.</p>
+          <div class="actions"><a class="cg-btn" href="/roulette/">Lancer la roulette</a></div>
+        </div>
+        <div class="roulette-teaser-wheel" aria-hidden="true"><Wheel /></div>
+      </div>
+    </section>
+
+    <section id="infos" class="section section-infos" aria-labelledby="infos-titre">
       <div class="wrap grid-2">
         <div>
           <h2 id="infos-titre">Nous trouver à Loisin</h2>
@@ -108,7 +126,7 @@ const towns = business.nearbyTowns;
           </p>
           <p><a href={directions} rel="noopener">Itinéraire dans Google Maps</a></p>
 
-          <h3 id="horaires" class="hours-title">Horaires d'ouverture</h3>
+          <h3 id="horaires" class="hours-title">Horaires d’ouverture</h3>
           <dl class="hours">
             {groupedDays().map((g) => (
               <div class="hours-row" data-days={g.schemaDays.join(' ')}>
@@ -134,7 +152,7 @@ const towns = business.nearbyTowns;
       <section id="avis" class="section" aria-labelledby="avis-titre">
         <div class="wrap center">
           <h2 id="avis-titre">Votre avis compte</h2>
-          <p>Vous avez aimé nos pizzas ? Un avis sur Google aide les gourmands des environs à nous trouver.</p>
+          <p>Vous avez aimé nos pizzas&nbsp;? Un avis sur Google aide les gourmands des environs à nous trouver.</p>
           <div class="actions actions-center">
             <a class="cg-btn cg-btn--primary" href={business.links.googleReview} rel="noopener">Laisser un avis</a>
             {business.links.googleMaps && <a class="cg-btn cg-btn--secondary" href={business.links.googleMaps} rel="noopener">Voir nos avis sur Google</a>}
@@ -153,5 +171,6 @@ const towns = business.nearbyTowns;
       var row = document.querySelector('[data-days~="' + day + '"]');
       if (row) { row.classList.add('today'); row.setAttribute('aria-current', 'date'); }
     })();
+
   </script>
 </Base>

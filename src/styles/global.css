@@ -1,48 +1,48 @@
-/* Tokens : design system « Les Chalets Gourmands » (thème Jour, thème Soir via prefers-color-scheme). */
+/* Tokens : style « affiche » (aplats, gros titres, filets noirs), thème Soir via prefers-color-scheme. */
 :root {
-  --surface: #f8f2e9;
+  --surface: #ffffff;
   --surface-raised: #ffffff;
-  --surface-deep: #1f1915;
-  --ink: #241c17;
-  --ink-muted: #6b5d52;
-  --on-deep: #f5ede2;
-  --line: #d9c9b5;
-  --braise: #c2410c;
+  --surface-deep: #141414;
+  --ink: #141414;
+  --ink-muted: #4a4a4a;
+  --on-deep: #ffffff;
+  --line: #141414;
+  --rouge: #c92c1a;
+  --braise: #c92c1a;
   --on-braise: #ffffff;
-  --flamme: #f5c518;
-  --on-flamme: #1f1915;
-  --bois: #8a5a3b;
-  --basilic: #3d6a38;
-  --focus: #c2410c;
-  --shadow-card: 0 2px 10px rgba(36, 28, 23, 0.08);
+  --flamme: #c92c1a;
+  --on-flamme: #ffffff;
+  --bois: #4a4a4a;
+  --focus: #1f3fae;
 
-  --font-display: 'Oswald Variable', 'Arial Narrow', sans-serif;
+  --font-display: 'Jost Variable', Futura, 'Century Gothic', sans-serif;
   --font-sans: 'Source Sans 3 Variable', system-ui, sans-serif;
 
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
   --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
-  --radius-sm: 6px; --radius-md: 12px; --radius-lg: 20px; --radius-pill: 999px;
+  --radius-sm: 0; --radius-md: 0; --radius-lg: 0; --radius-pill: 0;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --surface: #1a1512;
-    --surface-raised: #26201b;
-    --surface-deep: #110d0b;
-    --ink: #f5ede2;
-    --ink-muted: #b8a999;
-    --line: #4a3e35;
-    --braise: #f07a35;
-    --on-braise: #1a1512;
-    --bois: #c08a63;
-    --basilic: #8dbb7d;
-    --focus: #f5c518;
-    --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.4);
+    --surface: #141414;
+    --surface-raised: #1f1f1f;
+    --surface-deep: #0a0a0a;
+    --ink: #f4f4f4;
+    --ink-muted: #bdbdbd;
+    --line: #f4f4f4;
+    --braise: #ff7560;
+    --on-braise: #141414;
+    --bois: #bdbdbd;
+    --focus: #ffd84d;
   }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; color-scheme: light dark; }
+html { scroll-behavior: smooth; color-scheme: light dark; -webkit-tap-highlight-color: transparent; }
+/* Le bouton Appeler fixe ne doit pas masquer l'élément qui a le focus. */
+html:has(.call-bar) { scroll-padding-bottom: 6rem; }
+a, button { touch-action: manipulation; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
@@ -53,19 +53,19 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3 { font-family: var(--font-display); margin: 0 0 var(--space-4); }
-h2 { font-size: clamp(28px, 7vw, 32px); line-height: 1.05; font-weight: 600; text-transform: uppercase; }
-h3 { font-size: 22px; line-height: 1.15; font-weight: 600; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0 0 var(--space-4); text-wrap: balance; }
+h2 { font-size: clamp(40px, 9vw, 80px); line-height: 1; font-weight: 700; letter-spacing: -0.04em; }
+h3 { font-size: 22px; line-height: 1.15; font-weight: 700; }
 a { color: var(--braise); text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
 img { max-width: 100%; height: auto; display: block; }
 address { font-style: normal; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-.wrap { width: min(100% - 2 * var(--space-4), 60rem); margin-inline: auto; }
+.wrap { width: min(100% - 2 * var(--space-4), 66rem); margin-inline: auto; }
 .section { padding: var(--space-12) 0; }
-.lead { font-size: 19px; max-width: 40rem; margin: 0 0 var(--space-8); }
 .small { font-size: 15px; line-height: 1.45; color: var(--ink-muted); }
-.label { font-family: var(--font-display); font-weight: 600; font-size: 13px; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; }
+.label { font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 1.2; }
 .center { text-align: center; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -79,10 +79,10 @@ address { font-style: normal; }
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
   min-height: 48px; padding: var(--space-3) var(--space-6);
   border: 2px solid transparent; border-radius: var(--radius-pill);
-  font: 600 15px/1.2 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase;
+  font: 700 17px/1.2 var(--font-display);
   text-decoration: none; cursor: pointer;
 }
-.cg-btn:hover { opacity: 0.9; }
+.cg-btn:hover { text-decoration: underline; }
 .cg-btn--primary { background: var(--braise); color: var(--on-braise); }
 .cg-btn--call { background: var(--flamme); color: var(--on-flamme); }
 .cg-btn--secondary { background: transparent; color: var(--ink); border-color: var(--ink); }
@@ -99,47 +99,140 @@ address { font-style: normal; }
 
 /* Fonds sombres façon enseigne */
 .on-deep { background: var(--surface-deep); color: var(--on-deep); }
-.on-deep a:not(.cg-btn) { color: var(--flamme); }
-.section-raised { background: var(--surface-raised); }
+.on-deep a:not(.cg-btn) { color: var(--on-deep); }
+/* « Nous trouver » : mêmes couleurs que la carte (fond clair, filet noir épais, rubrique en rouge). */
+.section-infos { border-top: 6px solid var(--line); }
+.section-infos .hours-title { color: var(--braise); }
 
-/* Héros */
-.hero { position: relative; isolation: isolate; overflow: hidden; }
-.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-.hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--surface-deep); opacity: 0.75; }
-.hero::after { content: ''; position: absolute; inset: 40% 0 0; z-index: -1; background: linear-gradient(transparent, var(--surface-deep)); }
-.hero-content { padding: var(--space-12) 0 var(--space-8); text-align: center; }
-.hero .actions, .hero .nav { justify-content: center; }
+/* Héros : aplat rouge à gauche, photo à droite (empilés sur mobile). */
+.hero { display: grid; background: var(--rouge); color: #ffffff; --focus: #ffffff; }
+.hero-content { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: var(--space-8); padding: var(--space-8) var(--space-6); }
 .hero h1 { margin: 0; }
-/* Logo blanc cerné de noir, comme sur l'enseigne. */
-.hero-logo {
-  width: 420px; max-width: 100%; height: auto; margin: var(--space-6) auto;
-  filter: drop-shadow(3px 0 0 var(--surface-deep)) drop-shadow(-3px 0 0 var(--surface-deep)) drop-shadow(0 3px 0 var(--surface-deep)) drop-shadow(0 -3px 0 var(--surface-deep));
-}
-.display { display: block; font-size: clamp(40px, 11vw, 64px); line-height: 0.95; font-weight: 700; letter-spacing: 0.01em; text-transform: uppercase; }
-.hero-open { display: inline-block; margin: 0; padding: 4px 12px; border: 1.5px solid var(--flamme); border-radius: var(--radius-pill); color: var(--flamme); }
-.nav { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); padding: var(--space-4) 0; border-top: 1px solid rgba(245, 237, 226, 0.25); }
-.nav a:not(.cg-btn) { color: var(--on-deep); text-decoration: none; padding: var(--space-2) 0; }
-.nav a:hover { color: var(--flamme); }
+.hero-logo { width: min(24rem, 100%); height: auto; margin-bottom: var(--space-8); }
+.display { display: block; font-size: clamp(48px, 7vw, 96px); line-height: 0.95; font-weight: 700; letter-spacing: -0.04em; }
+.hero-open { margin: var(--space-4) 0 0; }
+.hero-call { align-self: stretch; border-top: 6px solid; }
+.hero .cg-btn--call { background: #ffffff; color: var(--rouge); }
+.hero .cg-btn--secondary { color: #ffffff; border-color: #ffffff; }
+.nav { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); margin-top: var(--space-6); }
+.nav a { color: #ffffff; text-decoration: none; padding: var(--space-2) 0; }
+.nav a:hover { text-decoration: underline; }
+.hero picture { display: block; position: relative; min-height: 22rem; }
+.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* Carte (composant CarteItem) */
-.menu-cat { font-size: clamp(24px, 6vw, 28px); line-height: 1.05; text-transform: uppercase; margin: var(--space-8) 0 var(--space-4); }
-.cg-carte { list-style: none; margin: 0; background: var(--surface-raised); border-radius: var(--radius-md); box-shadow: var(--shadow-card); padding: var(--space-2) var(--space-6); }
-.cg-item { display: grid; grid-template-columns: 1fr auto; gap: var(--space-2) var(--space-4); padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
-.cg-item:last-child { border-bottom: 0; }
-.cg-item__name { font: 600 22px/1.15 var(--font-display); margin: 0; }
-.cg-item__price { font-weight: 700; font-size: 20px; line-height: 1.2; color: var(--braise); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.menu-section { border-top: 6px solid var(--line); padding: var(--space-4) 0 var(--space-6); }
+.menu-cat { font-size: 32px; line-height: 1.05; color: var(--braise); }
+.cg-carte { list-style: none; margin: 0; padding: 0; columns: 3 17rem; column-gap: 2.5rem; }
+.cg-item { break-inside: avoid; display: grid; grid-template-columns: 1fr auto; align-content: start; gap: var(--space-1) var(--space-4); padding: 0 0 var(--space-4); }
+.cg-item__name { font: 700 19px/1.2 var(--font-display); margin: 0; }
+.cg-item__price { font: 700 19px/1.2 var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cg-item__desc { grid-column: 1 / -1; margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink-muted); }
 .cg-item__badges { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* Roulette à pizza : page plein écran et teaser de l'accueil, style casino (palette propre, hors design system).
+   Les variables du site sont redéfinies localement : boutons, cartes et textes suivent sans règle supplémentaire. */
+.casino, body:has(.roulette-main) {
+  --felt: #0b5d34; --felt-deep: #053a20;
+  --gold: #c9a227; --gold-light: #f6dc7a; --wood: #4a2812; --cream: #f6efd9;
+  --casino-red: #c4161c; --casino-black: #121212; --casino-green: #0a7a3a;
+}
+body:has(.roulette-main) {
+  --surface: var(--felt); --surface-raised: rgba(0, 0, 0, 0.4); --surface-deep: var(--felt-deep);
+  --ink: #f6efd9; --ink-muted: #d6ccaa; --on-deep: #f6efd9; --line: rgba(246, 220, 122, 0.35);
+  --braise: var(--gold-light); --on-braise: #1b1206; --bois: var(--gold-light);
+  --flamme: var(--casino-red); --on-flamme: #ffffff; --focus: #ffffff;
+  display: flex; flex-direction: column; min-height: 100dvh;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 65% 45%, #14864d 0%, var(--felt) 50%, var(--felt-deep) 100%);
+  background-attachment: fixed;
+}
+.wrap-wide { width: min(100% - 2 * var(--space-4), 75rem); margin-inline: auto; }
+.roulette-top { padding: var(--space-4) 0; border-bottom: 3px solid var(--gold); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4); }
+.roulette-top img { width: 160px; height: auto; }
+.roulette-main { flex: 1; padding: var(--space-6) 0 var(--space-8); }
+.roulette-main h1 { font-size: clamp(36px, 8vw, 56px); line-height: 1; font-weight: 700; text-transform: uppercase; color: var(--gold-light); text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5), 0 0 24px rgba(246, 220, 122, 0.25); }
+.roulette-grid { display: grid; gap: var(--space-6); grid-template-areas: "head" "wheel" "controls"; align-content: start; }
+.roulette-head { grid-area: head; }
+/* clip : les coins vides de la roue qui tourne ne doivent pas agrandir la zone défilable. */
+.roulette-wheel-col { grid-area: wheel; overflow: clip; overflow-clip-margin: 4rem; padding-top: var(--space-4); }
+.roulette-controls { grid-area: controls; }
+.roulette-controls .actions { margin-top: var(--space-6); }
+
+/* Les roues ne sont pas du texte à copier : pas de sélection (double-clic, glissé) ni de menu de pression longue sur iOS. */
+.wheel-wrap, .roulette-teaser-wheel { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* Roue purement décorative : en tournant, les coins de son carré peuvent recouvrir le bouton et voler le clic. */
+.wheel-wrap, .roulette-teaser-wheel { pointer-events: none; }
+.wheel-wrap { position: relative; width: min(100%, 44rem); margin: 0 auto; }
+.wheel-wrap::before { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); }
+.wheel { position: relative; display: block; width: 100%; height: auto; transition: transform 4s cubic-bezier(0.15, 0.6, 0.1, 1); will-change: transform; }
+.wheel-wood { fill: var(--wood); }
+.wheel path { stroke: var(--gold); stroke-width: 1.5; }
+.wheel path.tone-0 { fill: var(--casino-red); }
+.wheel path.tone-1 { fill: var(--casino-black); }
+.wheel path.tone-2 { fill: var(--casino-green); }
+.wheel text { fill: #ffffff; font: 600 11px var(--font-display); letter-spacing: 0.03em; text-transform: uppercase; }
+.wheel .gold-a { stop-color: var(--gold-light); }
+.wheel .gold-b { stop-color: var(--gold); }
+.wheel .gold-c { stop-color: var(--gold-light); }
+.wheel-ring { fill: none; stroke: url(#gold); stroke-width: 3; }
+.wheel-stud { fill: var(--gold-light); }
+.wheel-hub { fill: url(#gold); stroke: var(--wood); stroke-width: 3; }
+.wheel-hub-core { fill: var(--casino-black); }
+.wheel-hub-dot { fill: url(#gold); }
+/* Repère fixe en haut de la roue. */
+.wheel-pointer { position: absolute; top: -14px; left: 50%; width: clamp(26px, 7%, 44px); aspect-ratio: 28 / 34; translate: -50% 0; background: linear-gradient(var(--gold-light), var(--gold)); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+
+/* Les résultats sont empilés dans une même cellule : la hauteur est celle du plus grand. */
+.roulette-card { margin: var(--space-6) 0 0; padding: var(--space-2) var(--space-6); background: var(--surface-raised); border: 2px solid var(--gold); color: var(--ink); }
+.roulette-stack { display: grid; }
+.roulette-stack > * { grid-area: 1 / 1; align-self: start; visibility: hidden; }
+.roulette-stack > .on { visibility: visible; }
+.roulette-wait { margin: var(--space-4) 0; color: var(--ink-muted); }
+.roulette-call { margin: var(--space-2) 0 var(--space-4); }
+.cg-btn[aria-disabled='true'] { cursor: progress; }
+/* Clignotement façon néon, arrêté pendant le tirage. Deux éclats par cycle de 2 s : sous le seuil de 3 par seconde (WCAG 2.3.1). */
+@media (prefers-reduced-motion: no-preference) {
+  #roulette-btn:not([aria-disabled='true']) { animation: flicker 2s steps(1) infinite; }
+}
+@keyframes flicker {
+  0%, 20%, 40% { filter: none; box-shadow: 0 0 12px 2px var(--gold-light); }
+  10%, 30% { filter: brightness(0.88); box-shadow: 0 0 4px var(--gold-light); }
+}
+
+@media (min-width: 48rem) {
+  .roulette-teaser { padding: 0; }
+  .roulette-teaser-grid { grid-template-columns: 1fr 1fr; min-height: 18.75rem; }
+  .roulette-teaser-txt { padding: var(--space-12) 0; }
+  .roulette-teaser-wheel { width: 30rem; margin: 3.5rem 0 -9.5rem auto; rotate: -18deg; }
+}
+
+@media (min-width: 56rem) {
+  .roulette-grid { grid-template-columns: minmax(0, 26rem) 1fr; grid-template-areas: "head wheel" "controls wheel"; grid-template-rows: auto 1fr; column-gap: var(--space-12); }
+  .roulette-wheel-col { align-self: center; }
+  /* La roue prend la hauteur de l'écran disponible (entête et marges déduits). */
+  .wheel-wrap { width: min(100%, calc(100dvh - 11rem)); }
+}
+
+/* Teaser de l'accueil : bande tapis vert avec la roue à moitié cachée. */
+.roulette-teaser { position: relative; overflow: hidden; padding-top: var(--space-12); color: var(--cream); --focus: #ffffff;
+  background: radial-gradient(ellipse at 70% 50%, #14864d 0%, var(--felt) 50%, var(--felt-deep) 100%); }
+.roulette-teaser h2 { color: var(--gold-light); }
+.roulette-teaser .cg-btn { background: var(--gold-light); color: #1b1206; }
+.roulette-teaser-grid { display: grid; gap: var(--space-6); align-items: center; }
+.roulette-teaser-wheel { width: min(100%, 26rem); margin: 0 auto -40%; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.4)); }
+.roulette-teaser-wheel .wheel { will-change: auto; }
 
 /* Photo du chalet (Nous trouver) */
 .split-img { border-radius: var(--radius-lg); width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 
 /* Horaires */
-.hours-title { margin: var(--space-8) 0 var(--space-4); text-transform: uppercase; }
+.hours-title { margin: var(--space-8) 0 var(--space-4); }
 .hours { margin: 0; }
 .hours-row { padding: var(--space-3) 0; border-top: 1px solid var(--line); }
 .hours-row:last-child { border-bottom: 1px solid var(--line); }
-.hours dt { font: 600 17px/1.3 var(--font-display); text-transform: uppercase; letter-spacing: 0.04em; }
+.hours dt { font: 700 18px/1.3 var(--font-display); }
 .hours dd { margin: var(--space-1) 0 0; font-variant-numeric: tabular-nums; }
 .hours-row.today dt, .hours-row.today dd { color: var(--braise); font-weight: 700; }
 .hours-row.today dt::after { content: ' · aujourd\2019 hui'; font: 400 13px var(--font-sans); text-transform: none; letter-spacing: 0; }
@@ -149,36 +242,37 @@ address { font-style: normal; }
 .address { margin: 0 0 var(--space-4); font-size: 19px; }
 
 /* Pied de page */
-.footer { padding: var(--space-12) 0; font-size: 15px; text-align: center; }
-.footer-logo { width: 220px; height: auto; margin: 0 auto var(--space-4); }
-.footer-phone { font: 600 24px/1.2 var(--font-display); letter-spacing: 0.04em; text-decoration: none; }
+.footer { background: #1d1b1b; padding: var(--space-4) 0; font-size: 15px; text-align: center; }
 .footer-links { list-style: none; padding: 0; margin: var(--space-6) 0; display: flex; justify-content: center; gap: var(--space-6); flex-wrap: wrap; }
 .footer .small { color: inherit; }
 .footer-links a:not(.cg-btn) { display: inline-block; padding: var(--space-1) 0; color: var(--on-deep); }
 
+.footer-links a:not(.cg-btn):hover { text-decoration: underline; }
+
 /* Bouton Appeler fixe (mobile) */
 .call-bar {
   position: fixed; left: var(--space-4); right: var(--space-4); bottom: max(var(--space-4), env(safe-area-inset-bottom)); z-index: 5;
-  min-height: 52px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  min-height: 52px; border-color: #ffffff; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
 }
 body:has(.call-bar) .footer { padding-bottom: 7rem; }
+/* Pied de page compact : liens, puis copyright en dessous. */
+.footer-links, .footer .small { margin: 0; }
+.footer .small { margin-top: var(--space-2); }
 
 /* Mentions légales */
 .page-header { padding: var(--space-8) 0; }
 .page-header .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
 .page-header img { width: 200px; height: auto; }
-.page-header h1 { font-size: clamp(36px, 9vw, 44px); line-height: 1; font-weight: 700; text-transform: uppercase; margin: var(--space-8) 0 0; }
+.page-header h1 { font-size: clamp(36px, 9vw, 56px); line-height: 1; font-weight: 700; margin: var(--space-8) 0 0; }
 .prose { max-width: 42rem; }
 .prose h2 { font-size: 24px; margin-top: var(--space-8); }
 
 @media (min-width: 48rem) {
   .section { padding: var(--space-16) 0; }
-  .hero-content { padding: var(--space-16) 0 var(--space-12); }
+  .hero { grid-template-columns: 1fr 1fr; min-height: min(88vh, 46rem); }
+  .hero-content { padding: var(--space-8); }
   .grid-2 { grid-template-columns: 1fr 1fr; align-items: start; }
-  .menu-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-8); align-items: start; }
   .call-bar { display: none; }
-  .footer { text-align: left; }
-  .footer-logo { margin-inline: 0; }
-  .footer-links { justify-content: flex-start; }
-  body:has(.call-bar) .footer { padding-bottom: var(--space-12); }
+  html:has(.call-bar) { scroll-padding-bottom: 0; }
+  body:has(.call-bar) .footer { padding-bottom: var(--space-4); }
 }

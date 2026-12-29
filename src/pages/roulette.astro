@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import PhoneIcon from '../components/PhoneIcon.astro';
+import Wheel from '../components/Wheel.astro';
+import business from '../data/business.json';
+import menu from '../data/menu.json';
+import logo from '../assets/logo/les-chalets-gourmands-logo-blanc.svg';
+
+const tel = `tel:${business.phone.international.replaceAll(' ', '')}`;
+const price = (n: number) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: menu.devise }).format(n);
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+---
+<Base bare title={`La roulette à pizza – ${business.name}`} description={`Indécis devant la carte ? Tirez une pizza au hasard avec la roulette des ${business.name}, pizzeria au feu de bois à Loisin (74).`}>
+  <header class="roulette-top on-deep">
+    <div class="wrap-wide">
+      <a href="/"><img src={logo.src} width={logo.width} height={logo.height} alt={`${business.name} – retour à l’accueil`} /></a>
+    </div>
+  </header>
+  <main id="contenu" class="roulette-main">
+    <div class="wrap-wide roulette-grid">
+      <div class="roulette-head">
+        <h1>La roulette à pizza</h1>
+        <p>Vous n’arrivez pas à choisir : lancez la roue, elle tire une pizza au hasard parmi les {menu.pizzas.length} de la carte.</p>
+        <noscript>
+          <style>.roulette-js { display: none; }</style>
+          <p>La roulette a besoin de JavaScript. <a href="/#carte">Consultez la carte</a> pour choisir.</p>
+        </noscript>
+      </div>
+
+      <div class="roulette-wheel-col roulette-js" aria-hidden="true">
+        <div class="wheel-wrap">
+          <Wheel id="roulette-wheel" />
+          <span class="wheel-pointer"></span>
+        </div>
+      </div>
+
+      <div class="roulette-controls">
+        <div class="roulette-js">
+          <button type="button" id="roulette-btn" class="cg-btn cg-btn--primary">Lancer la roulette</button>
+          <div class="cg-carte roulette-card">
+            {/* Tous les résultats possibles sont empilés dans la même cellule : le bloc a d'emblée la hauteur du plus grand, donc rien ne bouge au tirage. */}
+            <div class="roulette-stack">
+              <p class="roulette-wait on">Votre pizza s’affichera ici.</p>
+              <p id="roulette-run" class="roulette-wait" aria-hidden="true">La roulette tourne…</p>
+              {menu.pizzas.map((p) => (
+                <div class="cg-item" data-say={`${p.nom}, ${price(p.prix)}. ${cap(p.ingredients.join(', '))}.`}>
+                  <p class="cg-item__name">{p.nom}</p>
+                  <span class="cg-item__price">{price(p.prix)}</span>
+                  <p class="cg-item__desc">{cap(p.ingredients.join(', '))}</p>
+                  {p.en_chausson && <div class="cg-item__badges"><span class="cg-badge cg-badge--bois">En chausson</span></div>}
+                </div>
+              ))}
+            </div>
+            <a class="cg-btn cg-btn--call roulette-call" href={tel}><PhoneIcon />Commander au {business.phone.display}</a>
+          </div>
+          <div id="roulette-out" class="sr-only" role="status"></div>
+        </div>
+        <div class="actions"><a class="cg-btn cg-btn--secondary" href="/">Retour au site</a></div>
+      </div>
+    </div>
+  </main>
+
+  <script is:inline>
+    // Roulette à pizza : la roue tourne puis s'arrête sur la pizza tirée ; sans animation si le mouvement est réduit.
+    (function () {
+      const SPIN_MS = 4000; // doit rester égal à la transition CSS de .wheel
+      const btn = document.getElementById('roulette-btn');
+      const wheel = document.getElementById('roulette-wheel');
+      const stack = document.querySelector('.roulette-stack');
+      const run = document.getElementById('roulette-run');
+      const out = document.getElementById('roulette-out');
+      const items = [...stack.querySelectorAll('[data-say]')];
+      const step = 360 / items.length;
+
+      const show = (el) => { stack.querySelector('.on').classList.remove('on'); el.classList.add('on'); };
+      // Indice au hasard, différent de `not` (pour ne jamais retomber deux fois de suite sur la même pizza).
+      const pick = (not) => { let i; do { i = Math.floor(Math.random() * items.length); } while (i === not && items.length > 1); return i; };
+
+      let last = -1, busy = false, rotation = 0;
+
+      function finish() {
+        show(items[last]);
+        out.textContent = 'La roulette a choisi : ' + items[last].dataset.say;
+        btn.removeAttribute('aria-disabled');
+        busy = false;
+      }
+
+      btn.addEventListener('click', () => {
+        if (busy) return;
+        busy = true;
+        btn.setAttribute('aria-disabled', 'true');
+        out.textContent = '';
+        last = pick(last);
+        // Angle à ramener sous le repère (en haut) : le milieu de la part, avec un léger décalage dans la part.
+        const angle = (last + 0.5 + (Math.random() - 0.5) * 0.7) * step;
+        rotation = (Math.floor(rotation / 360) + 5) * 360 + (360 - angle);
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        wheel.style.transition = reduced ? 'none' : '';
+        wheel.style.transform = 'rotate(' + rotation + 'deg)';
+        if (reduced) return finish();
+        show(run);
+        setTimeout(finish, SPIN_MS + 100);
+      });
+    })();
+  </script>
+</Base>

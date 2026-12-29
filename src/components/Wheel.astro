@@ -1,0 +1,37 @@
+---
+import menu from '../data/menu.json';
+
+// Roue de la roulette, partagée par /roulette/ (elle tourne) et le teaser de l'accueil (décorative).
+const { id } = Astro.props;
+
+// Roue : une part par pizza, angles mesurés depuis le haut dans le sens horaire (viewBox 400 × 400).
+const N = menu.pizzas.length, step = 360 / N, C = 200, R = 184;
+const pt = (a: number, r: number) => `${(C + r * Math.sin((a * Math.PI) / 180)).toFixed(2)} ${(C - r * Math.cos((a * Math.PI) / 180)).toFixed(2)}`;
+const slices = menu.pizzas.map((p, i) => ({
+  nom: p.nom,
+  d: `M${C} ${C}L${pt(i * step, R)}A${R} ${R} 0 0 1 ${pt((i + 1) * step, R)}Z`,
+  mid: ((i + 0.5) * step).toFixed(2),
+  // Rouge et noir en alternance ; la part verte, comme le zéro d'une roulette, évite deux parts voisines identiques quand N est impair.
+  tone: i === N - 1 && N % 2 ? 2 : i % 2,
+}));
+// Petits spots sur l'anneau, tous les 10°.
+const studs = Array.from({ length: 36 }, (_, i) => ({ x: (C + 192 * Math.sin((i * 10 * Math.PI) / 180)).toFixed(2), y: (C - 192 * Math.cos((i * 10 * Math.PI) / 180)).toFixed(2) }));
+---
+<svg id={id} class="wheel" viewBox="0 0 400 400" focusable="false">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop class="gold-a" offset="0" /><stop class="gold-b" offset="0.5" /><stop class="gold-c" offset="1" /></linearGradient>
+  </defs>
+  <circle class="wheel-wood" cx={C} cy={C} r="200" />
+  {slices.map((sl) => (
+    <g>
+      <path class={`tone-${sl.tone}`} d={sl.d} />
+      <text transform={`translate(${C} ${C}) rotate(${Number(sl.mid) - 90})`} x="170" y="4" text-anchor="end">{sl.nom}</text>
+    </g>
+  ))}
+  <circle class="wheel-ring" cx={C} cy={C} r="185" />
+  <circle class="wheel-ring" cx={C} cy={C} r="198.5" />
+  {studs.map((st) => <circle class="wheel-stud" cx={st.x} cy={st.y} r="2.8" />)}
+  <circle class="wheel-hub" cx={C} cy={C} r="32" />
+  <circle class="wheel-hub-core" cx={C} cy={C} r="21" />
+  <circle class="wheel-hub-dot" cx={C} cy={C} r="8" />
+</svg>
